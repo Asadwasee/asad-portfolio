@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -43,6 +43,17 @@ export const metadata: Metadata = {
     title: `${PERSONAL_INFO.name} | ${PERSONAL_INFO.title}`,
     description: PERSONAL_INFO.heroIntro,
   },
+  twitter: {
+    card: "summary",
+    title: `${PERSONAL_INFO.name} | ${PERSONAL_INFO.title}`,
+    description: PERSONAL_INFO.heroIntro,
+  },
+  authors: [{ name: PERSONAL_INFO.name, url: PERSONAL_INFO.socials.github.url }],
+};
+
+export const viewport: Viewport = {
+  themeColor: "#090D16",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -53,8 +64,16 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-screen flex flex-col bg-[#090D16] font-sans text-[#F8FAFC] antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#8B5CF6] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#F8FAFC]"
+        >
+          Skip to main content
+        </a>
         <Navbar />
-        <div className="flex-1">{children}</div>
+        <div id="main-content" tabIndex={-1} className="flex-1 outline-none">
+          {children}
+        </div>
         <Footer />
       </body>
     </html>

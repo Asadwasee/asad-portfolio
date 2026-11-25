@@ -1,6 +1,7 @@
 import { PERSONAL_INFO } from "@/data/personal";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { FadeIn } from "@/components/ui/FadeIn";
 
 export function AboutSection() {
   return (
@@ -12,7 +13,7 @@ export function AboutSection() {
           description="Practical development background across responsive web applications, REST APIs, databases, and applied AI workflows."
         />
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+        <FadeIn className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="space-y-4 lg:col-span-2">
             {PERSONAL_INFO.aboutSummary.map((paragraph, index) => (
               <p
@@ -49,7 +50,7 @@ export function AboutSection() {
               </li>
             </ul>
           </div>
-        </div>
+        </FadeIn>
       </Container>
     </section>
   );

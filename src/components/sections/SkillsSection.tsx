@@ -2,6 +2,7 @@ import { SKILL_CATEGORIES } from "@/data/skills";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Badge } from "@/components/ui/Badge";
+import { FadeIn } from "@/components/ui/FadeIn";
 
 export function SkillsSection() {
   return (
@@ -14,11 +15,9 @@ export function SkillsSection() {
         />
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {SKILL_CATEGORIES.map((category) => (
-            <div
-              key={category.title}
-              className="rounded-2xl border border-slate-800 bg-[#111827] p-6 transition-colors hover:border-slate-700"
-            >
+          {SKILL_CATEGORIES.map((category, index) => (
+            <FadeIn key={category.title} delay={(index % 3) * 0.08}>
+            <div className="h-full rounded-2xl border border-slate-800 bg-[#111827] p-6 transition-colors hover:border-[#8B5CF6]/40">
               <h3 className="mb-4 text-base font-semibold text-[#F8FAFC]">
                 {category.title}
               </h3>
@@ -34,6 +33,7 @@ export function SkillsSection() {
                 ))}
               </div>
             </div>
+            </FadeIn>
           ))}
         </div>
       </Container>

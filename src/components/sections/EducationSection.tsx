@@ -2,6 +2,7 @@ import { EDUCATION_ITEMS } from "@/data/education";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Badge } from "@/components/ui/Badge";
+import { FadeIn } from "@/components/ui/FadeIn";
 
 export function EducationSection() {
   return (
@@ -13,7 +14,7 @@ export function EducationSection() {
           description="Formal software engineering education."
         />
 
-        <div className="space-y-6">
+        <FadeIn className="space-y-6">
           {EDUCATION_ITEMS.map((edu) => (
             <div
               key={edu.degree}
@@ -33,7 +34,7 @@ export function EducationSection() {
               </Badge>
             </div>
           ))}
-        </div>
+        </FadeIn>
       </Container>
     </section>
   );

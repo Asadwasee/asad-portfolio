@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2, ExternalLink } from "lucide-react";
 import { getAllProjectSlugs, getProjectBySlug } from "@/data/projects";
-import { PERSONAL_INFO } from "@/data/personal";
+import { buildPageMetadata } from "@/lib/metadata";
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -23,15 +23,14 @@ export async function generateMetadata({
   const project = getProjectBySlug(slug);
 
   if (!project) {
-    return {
-      title: `Project Not Found | ${PERSONAL_INFO.name}`,
-    };
+    return { title: "Project Not Found" };
   }
 
-  return {
-    title: `${project.title} | ${PERSONAL_INFO.name}`,
+  return buildPageMetadata({
+    title: project.title,
     description: project.shortDescription,
-  };
+    path: `/projects/${project.slug}`,
+  });
 }
 
 export default async function ProjectDetailPage({

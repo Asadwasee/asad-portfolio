@@ -26,8 +26,26 @@
     overflow-x: hidden;
   }
 
+  /* Offset anchor jumps for the sticky navbar (h-16). */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
   ::selection {
     background-color: rgba(139, 92, 246, 0.3);
     color: #f8fafc;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

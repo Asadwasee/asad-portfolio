@@ -82,6 +82,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
+      aria-busy={status === "submitting"}
       className="rounded-2xl border border-slate-800 bg-[#111827] p-6 sm:p-8 space-y-5"
     >
       {/* Hidden Honeypot field for spam bots */}
@@ -111,10 +112,12 @@ export function ContactForm() {
             name="name"
             type="text"
             required
+            autoComplete="name"
+            maxLength={100}
             placeholder="Your full name"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            className="w-full rounded-lg border border-slate-700 bg-[#090D16] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-slate-500 focus:border-[#8B5CF6] focus:outline-none"
+            className="w-full rounded-lg border border-slate-700 bg-[#090D16] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-slate-500 focus:border-[#8B5CF6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]/40"
           />
         </div>
 
@@ -130,10 +133,12 @@ export function ContactForm() {
             name="email"
             type="email"
             required
+            autoComplete="email"
+            maxLength={150}
             placeholder="you@example.com"
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-            className="w-full rounded-lg border border-slate-700 bg-[#090D16] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-slate-500 focus:border-[#8B5CF6] focus:outline-none"
+            className="w-full rounded-lg border border-slate-700 bg-[#090D16] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-slate-500 focus:border-[#8B5CF6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]/40"
           />
         </div>
       </div>
@@ -150,10 +155,11 @@ export function ContactForm() {
           name="subject"
           type="text"
           required
+          maxLength={150}
           placeholder="Job opportunity, freelance project, or collaboration"
           value={formData.subject}
           onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-          className="w-full rounded-lg border border-slate-700 bg-[#090D16] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-slate-500 focus:border-[#8B5CF6] focus:outline-none"
+          className="w-full rounded-lg border border-slate-700 bg-[#090D16] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-slate-500 focus:border-[#8B5CF6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]/40"
         />
       </div>
 
@@ -169,10 +175,11 @@ export function ContactForm() {
           name="message"
           rows={5}
           required
+          maxLength={3000}
           placeholder="Tell me about your role, project scope, or timeline..."
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-          className="w-full rounded-lg border border-slate-700 bg-[#090D16] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-slate-500 focus:border-[#8B5CF6] focus:outline-none"
+          className="w-full rounded-lg border border-slate-700 bg-[#090D16] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-slate-500 focus:border-[#8B5CF6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]/40"
         />
       </div>
 

@@ -10,12 +10,31 @@ interface ContactPayload {
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_BODY_BYTES = 10_000;
+// NOTE: in-memory limiter. It works per server instance; on serverless hosts use
+// a shared store (e.g. Upstash Redis) if stricter limiting is needed.
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
+
+function asText(value: unknown): string {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+/** Strip CR/LF so user input can never inject extra email headers. */
+function singleLine(value: string): string {
+  return value.replace(/[\r\n]+/g, " ").trim();
+}
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
   const windowMs = 60 * 60 * 1000; // 1 hour
   const maxRequests = 5;
+
+  // Drop expired entries so the map cannot grow without bound.
+  if (rateLimitMap.size > 500) {
+    for (const [key, value] of rateLimitMap) {
+      if (now > value.resetAt) rateLimitMap.delete(key);
+    }
+  }
 
   const entry = rateLimitMap.get(ip);
   if (!entry || now > entry.resetAt) {
@@ -44,17 +63,30 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const body = (await request.json()) as ContactPayload;
+    const contentLength = Number(request.headers.get("content-length") ?? 0);
+    if (contentLength > MAX_BODY_BYTES) {
+      return NextResponse.json({ error: "Request too large." }, { status: 413 });
+    }
+
+    const rawBody = await request.text();
+    if (rawBody.length > MAX_BODY_BYTES) {
+      return NextResponse.json({ error: "Request too large." }, { status: 413 });
+    }
+
+    const body = JSON.parse(rawBody) as ContactPayload;
+    if (typeof body !== "object" || body === null) {
+      return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
+    }
 
     // Honeypot check: agar hidden 'website' field bhari ho to bot samajh kar silently reject karein
-    if (body.website && body.website.trim().length > 0) {
+    if (asText(body.website).length > 0) {
       return NextResponse.json({ success: true }, { status: 200 });
     }
 
-    const name = body.name?.trim() || "";
-    const email = body.email?.trim() || "";
-    const subject = body.subject?.trim() || "";
-    const message = body.message?.trim() || "";
+    const name = singleLine(asText(body.name));
+    const email = singleLine(asText(body.email));
+    const subject = singleLine(asText(body.subject));
+    const message = asText(body.message);
 
     if (name.length < 2 || name.length > 100) {
       return NextResponse.json(
@@ -88,7 +120,8 @@ export async function POST(request: NextRequest) {
     const receiverEmail =
       process.env.CONTACT_RECEIVER_EMAIL || "asadwaseem299@gmail.com";
 
-    if (!apiKey) {
+    // Resend keys always start with "re_"; this also catches the .env.example placeholder.
+    if (!apiKey || !apiKey.startsWith("re_")) {
       return NextResponse.json(
         {
           error:
@@ -100,22 +133,29 @@ export async function POST(request: NextRequest) {
 
     const resend = new Resend(apiKey);
 
-    const { error } = await resend.emails.send({
-      from: "Portfolio Contact <onboarding@resend.dev>",
-      to: [receiverEmail],
-      replyTo: email,
-      subject: `[Portfolio] ${subject}`,
-      text: [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Subject: ${subject}`,
-        "",
-        "Message:",
-        message,
-      ].join("\n"),
-    });
+    let sendError: { name: string } | null = null;
+    try {
+      const result = await resend.emails.send({
+        from: "Portfolio Contact <onboarding@resend.dev>",
+        to: [receiverEmail],
+        replyTo: email,
+        subject: `[Portfolio] ${subject}`,
+        text: [
+          `Name: ${name}`,
+          `Email: ${email}`,
+          `Subject: ${subject}`,
+          "",
+          "Message:",
+          message,
+        ].join("\n"),
+      });
+      sendError = result.error;
+    } catch {
+      sendError = { name: "network_error" };
+    }
 
-    if (error) {
+    if (sendError) {
+      console.error("[contact] Email delivery failed:", sendError.name);
       return NextResponse.json(
         { error: "Failed to send message. Please try again shortly." },
         { status: 502 }

@@ -1,10 +1,14 @@
+import { Suspense } from "react";
 import { ArrowRight } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { ProjectCard } from "@/components/projects/ProjectCard";
-import { GitHubContributions } from "@/components/github/GitHubContributions";
+import {
+  GitHubContributions,
+  GitHubContributionsSkeleton,
+} from "@/components/github/GitHubContributions";
 import { FadeIn } from "@/components/ui/FadeIn";
 
 export function FeaturedProjectsSection() {
@@ -25,16 +29,18 @@ export function FeaturedProjectsSection() {
           </Button>
         </div>
 
-        <FadeIn>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {PROJECTS.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
-        </FadeIn>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {PROJECTS.map((project, index) => (
+            <FadeIn key={project.slug} delay={(index % 2) * 0.08} className="h-full">
+              <ProjectCard project={project} />
+            </FadeIn>
+          ))}
+        </div>
 
         <FadeIn delay={0.1}>
-          <GitHubContributions />
+          <Suspense fallback={<GitHubContributionsSkeleton />}>
+            <GitHubContributions />
+          </Suspense>
         </FadeIn>
       </Container>
     </section>

@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { PROJECTS, getProjectCategories } from "@/data/projects";
 import { buildPageMetadata } from "@/lib/metadata";

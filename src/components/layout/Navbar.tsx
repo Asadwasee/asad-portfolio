@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Code2, ExternalLink, Menu, X } from "lucide-react";
@@ -12,6 +12,16 @@ import { cn } from "@/lib/utils";
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+
+  // Close the mobile menu on Escape for keyboard users.
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
 
   const isActive = (href: string) => {
     if (href.startsWith("/#")) return false;
@@ -76,6 +86,7 @@ export function Navbar() {
             type="button"
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-menu"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             className="inline-flex items-center justify-center rounded-lg p-2 text-[#94A3B8] hover:bg-slate-800/70 hover:text-[#F8FAFC] md:hidden"
           >
@@ -86,7 +97,7 @@ export function Navbar() {
 
       {/* Mobile Dropdown Menu */}
       {mobileMenuOpen && (
-        <div className="border-t border-slate-800 bg-[#090D16] md:hidden">
+        <div id="mobile-menu" className="border-t border-slate-800 bg-[#090D16] md:hidden">
           <Container className="py-4 space-y-3">
             <nav aria-label="Mobile Navigation" className="flex flex-col space-y-2">
               {NAV_ITEMS.map((item) => (

@@ -22,7 +22,7 @@ export const PERSONAL_INFO: PersonalInfo = {
   aboutSummary: [
     "I am a Software Engineering student at the University of Science and Technology, Lahore (November 2022 – November 2026), focused on building full-stack MERN applications alongside practical AI, Generative AI, and Agentic AI systems.",
     "During my internship at Codecelix (March 2026 – September 2026), I built responsive React and Tailwind CSS interfaces, created reusable UI modules, integrated Node.js and Express REST APIs, and collaborated on UI/UX and cross-browser improvements.",
-    "My project work spans multi-agent research workflows with LangGraph and FastAPI, fruit freshness detection with TensorFlow/Keras and React Native, and full-stack web platforms built with React, Next.js, Node.js, Express, and MongoDB.",
+    "My project work spans multi-agent research workflows with LangGraph and FastAPI, fruit freshness detection with YOLO, a LangChain RAG pipeline, and a Flask backend, and full-stack web platforms built with React, Next.js, Node.js, Express, and MongoDB.",
   ],
   socials: {
     github: {

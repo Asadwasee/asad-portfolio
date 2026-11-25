@@ -9,7 +9,7 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <article className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-[#111827] p-6 transition-colors hover:border-slate-700">
+    <article className="flex h-full flex-col justify-between rounded-2xl border border-slate-800 bg-[#111827] p-6 transition-all duration-200 hover:-translate-y-1 hover:border-[#8B5CF6]/50 hover:shadow-lg hover:shadow-black/30 motion-reduce:transform-none">
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Badge variant="secondary">{project.category}</Badge>

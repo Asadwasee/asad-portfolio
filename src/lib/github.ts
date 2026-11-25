@@ -6,6 +6,8 @@ export interface ContributionDay {
 
 export interface GitHubContributionData {
   totalLastYear: number;
+  /** Empty cells before the first day so columns align Sunday → Saturday. */
+  firstWeekOffset: number;
   weeks: ContributionDay[][];
 }
 
@@ -19,6 +21,7 @@ export async function getGitHubContributions(
       )}?y=last`,
       {
         next: { revalidate: 3600 }, // 1 hour server cache
+        signal: AbortSignal.timeout(8000),
       }
     );
 
@@ -41,8 +44,11 @@ export async function getGitHubContributions(
       weeks.push(data.contributions.slice(i, i + 7));
     }
 
+    const firstDay = new Date(`${data.contributions[0].date}T00:00:00Z`);
+
     return {
       totalLastYear: data.total?.lastYear ?? 0,
+      firstWeekOffset: Number.isNaN(firstDay.getTime()) ? 0 : firstDay.getUTCDay(),
       weeks,
     };
   } catch {

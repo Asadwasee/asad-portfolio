@@ -3,12 +3,13 @@ import { PERSONAL_INFO } from "@/data/personal";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
+import { FadeIn } from "@/components/ui/FadeIn";
 
 export function ContactSection() {
   return (
     <section id="contact" className="py-16 sm:py-20">
       <Container>
-        <div className="rounded-2xl border border-slate-800 bg-[#111827] p-6 sm:p-10">
+        <FadeIn className="rounded-2xl border border-slate-800 bg-[#111827] p-6 sm:p-10">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
               eyebrow="Contact"
@@ -77,7 +78,7 @@ export function ContactSection() {
               </p>
             </a>
           </div>
-        </div>
+        </FadeIn>
       </Container>
     </section>
   );

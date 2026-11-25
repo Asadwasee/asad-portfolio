@@ -2,6 +2,7 @@ import { EXPERIENCE_ITEMS } from "@/data/experience";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Badge } from "@/components/ui/Badge";
+import { FadeIn } from "@/components/ui/FadeIn";
 
 export function ExperienceSection() {
   return (
@@ -13,7 +14,7 @@ export function ExperienceSection() {
           description="Hands-on frontend engineering, reusable UI development, and REST API integration."
         />
 
-        <div className="space-y-6">
+        <FadeIn className="space-y-6">
           {EXPERIENCE_ITEMS.map((item) => (
             <div
               key={`${item.company}-${item.duration}`}
@@ -41,7 +42,7 @@ export function ExperienceSection() {
               </ul>
             </div>
           ))}
-        </div>
+        </FadeIn>
       </Container>
     </section>
   );

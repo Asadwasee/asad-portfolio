@@ -10,11 +10,23 @@ const LEVEL_COLORS: Record<0 | 1 | 2 | 3 | 4, string> = {
   4: "bg-[#38BDF8]",
 };
 
+export function GitHubContributionsSkeleton() {
+  return (
+    <div
+      className="mt-8 rounded-2xl border border-slate-800 bg-[#111827] p-6"
+      aria-busy="true"
+      aria-label="Loading GitHub contribution activity"
+    >
+      <div className="mb-5 h-5 w-56 animate-pulse rounded bg-slate-800/80" />
+      <div className="h-[104px] animate-pulse rounded-lg bg-slate-800/50" />
+    </div>
+  );
+}
+
 export async function GitHubContributions() {
   const username =
     process.env.NEXT_PUBLIC_GITHUB_USERNAME ||
-    PERSONAL_INFO.socials.github.handle ||
-    "Asadwasee";
+    PERSONAL_INFO.socials.github.handle;
 
   const data = await getGitHubContributions(username);
 
@@ -52,6 +64,10 @@ export async function GitHubContributions() {
           >
             {data.weeks.map((week, weekIndex) => (
               <div key={weekIndex} className="flex flex-col gap-1">
+                {weekIndex === 0 &&
+                  Array.from({ length: data.firstWeekOffset }, (_, i) => (
+                    <span key={`pad-${i}`} aria-hidden="true" className="h-3 w-3" />
+                  ))}
                 {week.map((day) => (
                   <span
                     key={day.date}

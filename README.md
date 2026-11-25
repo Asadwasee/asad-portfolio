@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Asad Waseem — Developer Portfolio
 
-## Getting Started
+Next.js (App Router) · TypeScript · Tailwind CSS · Motion
 
-First, run the development server:
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local   # then fill in the values below
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `RESEND_API_KEY` | For the contact form | Resend API key (starts with `re_`). Without it the form returns a clear "not configured" message. |
+| `CONTACT_RECEIVER_EMAIL` | No | Inbox that receives messages. Defaults to `asadwaseem299@gmail.com`. |
+| `NEXT_PUBLIC_GITHUB_USERNAME` | No | GitHub user for the contribution graph. Defaults to `Asadwasee`. |
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical site URL used for sitemap, robots, and Open Graph. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Resend's `onboarding@resend.dev` sender can only deliver to the email address of your Resend account. To send to any inbox, verify your own domain in Resend and change the `from` address in `src/app/api/contact/route.ts`.
 
-## Learn More
+## Structure
 
-To learn more about Next.js, take a look at the following resources:
+- `src/app` — routes (`/`, `/projects`, `/projects/[slug]`, `/contact`), API route, sitemap, robots
+- `src/components` — `sections/`, `ui/`, `layout/`, `projects/`, `contact/`, `github/`
+- `src/data` — all content (personal info, projects, skills, experience, education)
+- `src/lib` — metadata helpers, GitHub contribution fetcher
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`npm run dev` · `npm run build` · `npm run start` · `npm run lint`
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Public resume file: `public/resume.pdf`.

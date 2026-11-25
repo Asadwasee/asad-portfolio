@@ -3,6 +3,7 @@ import { PERSONAL_INFO } from "@/data/personal";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
+import { FadeIn } from "@/components/ui/FadeIn";
 
 export function HeroSection() {
   return (
@@ -14,25 +15,29 @@ export function HeroSection() {
 
       <Container>
         <div className="max-w-3xl space-y-6">
-          <Badge variant="secondary" className="font-mono">
-            {PERSONAL_INFO.location}
-          </Badge>
+          <FadeIn>
+            <Badge variant="secondary" className="font-mono">
+              {PERSONAL_INFO.location}
+            </Badge>
+          </FadeIn>
 
-          <div className="space-y-3">
+          <FadeIn delay={0.08} className="space-y-3">
             <h1 className="text-4xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl lg:text-6xl">
               {PERSONAL_INFO.name}
             </h1>
             <p className="text-xl font-semibold text-[#8B5CF6] sm:text-2xl">
               {PERSONAL_INFO.title}
             </p>
-          </div>
+          </FadeIn>
 
+          <FadeIn delay={0.16}>
           <p className="max-w-2xl text-base leading-relaxed text-[#94A3B8] sm:text-lg">
             {PERSONAL_INFO.heroIntro}
           </p>
+          </FadeIn>
 
           {/* Primary & Resume Actions */}
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <FadeIn delay={0.24} className="flex flex-wrap items-center gap-3 pt-2">
             <Button href="/projects" variant="primary" size="lg">
               View Projects
               <ArrowRight className="h-4 w-4" />
@@ -47,10 +52,10 @@ export function HeroSection() {
               <Mail className="h-4 w-4" />
               Contact
             </Button>
-          </div>
+          </FadeIn>
 
           {/* Social Links */}
-          <div className="flex flex-wrap items-center gap-4 pt-2 text-sm">
+          <FadeIn delay={0.32} className="flex flex-wrap items-center gap-4 pt-2 text-sm">
             <a
               href={PERSONAL_INFO.socials.github.url}
               target="_blank"
@@ -72,7 +77,7 @@ export function HeroSection() {
               <Briefcase className="h-3.5 w-3.5" />
               <span>LinkedIn</span>
             </a>
-          </div>
+          </FadeIn>
         </div>
       </Container>
     </section>

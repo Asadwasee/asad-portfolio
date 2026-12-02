@@ -6,16 +6,16 @@ export default function NotFound() {
   return (
     <main className="py-24 sm:py-32">
       <Container>
-        <div className="mx-auto max-w-xl rounded-2xl border border-slate-800 bg-[#111827] p-8 sm:p-10 text-center space-y-5">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#38BDF8]">
+        <div className="mx-auto max-w-xl rounded-2xl border border-white/10 bg-[#11161D] p-8 sm:p-10 text-center space-y-5">
+          <p className="font-mono text-xs uppercase tracking-widest text-[#67E8F9]">
             404 — Page Not Found
           </p>
 
-          <h1 className="text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+          <h1 className="text-3xl font-bold tracking-tight text-[#EDF2F7] sm:text-4xl">
             This Page Could Not Be Found
           </h1>
 
-          <p className="text-sm leading-relaxed text-[#94A3B8]">
+          <p className="text-sm leading-relaxed text-[#8C99A8]">
             The route you requested does not exist or may have moved. Return to
             the portfolio homepage or explore the completed projects.
           </p>

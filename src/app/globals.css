@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #090d16;
-  --color-card: #111827;
-  --color-accent-primary: #8b5cf6;
-  --color-accent-secondary: #38bdf8;
-  --color-text-primary: #f8fafc;
-  --color-text-secondary: #94a3b8;
-  --color-border-subtle: #1e293b;
+  --color-background: #0a0d12;
+  --color-card: #11161D;
+  --color-accent-primary: #2dd4bf;
+  --color-accent-secondary: #67e8f9;
+  --color-text-primary: #edf2f7;
+  --color-text-secondary: #8c99a8;
+  --color-border-subtle: #1c232d;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
@@ -16,13 +16,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #090d16;
-    color: #f8fafc;
+    background-color: #0a0d12;
+    color: #edf2f7;
   }
 
   body {
-    background-color: #090d16;
-    color: #f8fafc;
+    background-color: #0a0d12;
+    color: #edf2f7;
     overflow-x: hidden;
   }
 
@@ -33,7 +33,7 @@
 
   ::selection {
     background-color: rgba(139, 92, 246, 0.3);
-    color: #f8fafc;
+    color: #edf2f7;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -44,8 +44,50 @@
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    animation: none !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---------- Decorative utilities ---------- */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.marquee:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.35);
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
 }

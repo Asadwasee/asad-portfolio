@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { MotionProvider } from "@/components/providers/MotionProvider";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { PERSONAL_INFO } from "@/data/personal";
 import { getSiteUrl } from "@/lib/metadata";
 import "./globals.css";
@@ -52,7 +54,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#090D16",
+  themeColor: "#0A0D12",
   colorScheme: "dark",
 };
 
@@ -63,18 +65,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-screen flex flex-col bg-[#090D16] font-sans text-[#F8FAFC] antialiased">
+      <body className="min-h-screen flex flex-col bg-[#0A0D12] font-sans text-[#EDF2F7] antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#8B5CF6] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#F8FAFC]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#2DD4BF] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#0A0D12]"
         >
           Skip to main content
         </a>
+        <MotionProvider>
+        <ScrollProgress />
         <Navbar />
         <div id="main-content" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </div>
         <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

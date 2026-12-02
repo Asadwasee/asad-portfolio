@@ -9,10 +9,10 @@ interface BadgeProps {
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-  default: "bg-slate-800/80 text-slate-200 border-slate-700/80",
-  primary: "bg-[#8B5CF6]/15 text-[#C4B5FD] border-[#8B5CF6]/30",
-  secondary: "bg-[#38BDF8]/10 text-[#7DD3FC] border-[#38BDF8]/30",
-  outline: "bg-transparent text-[#94A3B8] border-slate-700",
+  default: "bg-white/5 text-[#C9D3DE] border-white/15",
+  primary: "bg-[#2DD4BF]/15 text-[#99F6E4] border-[#2DD4BF]/30",
+  secondary: "bg-[#67E8F9]/10 text-[#A5F3FC] border-[#67E8F9]/30",
+  outline: "bg-transparent text-[#8C99A8] border-white/15",
 };
 
 export function Badge({ children, variant = "default", className }: BadgeProps) {

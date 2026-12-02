@@ -49,7 +49,7 @@ export default async function ProjectDetailPage({
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-1.5 text-sm text-[#94A3B8] transition-colors hover:text-[#F8FAFC]"
+            className="inline-flex items-center gap-1.5 text-sm text-[#8C99A8] transition-colors hover:text-[#EDF2F7]"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Back to All Projects</span>
@@ -66,8 +66,8 @@ export default async function ProjectDetailPage({
           </Button>
         </div>
 
-        <article className="rounded-2xl border border-slate-800 bg-[#111827] p-6 sm:p-10 space-y-8">
-          <header className="space-y-4 border-b border-slate-800 pb-8">
+        <article className="rounded-2xl border border-white/10 bg-[#11161D] p-6 sm:p-10 space-y-8">
+          <header className="space-y-4 border-b border-white/10 pb-8">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="secondary">{project.category}</Badge>
               <Badge variant="primary">Completed</Badge>
@@ -76,20 +76,20 @@ export default async function ProjectDetailPage({
               )}
             </div>
 
-            <h1 className="text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+            <h1 className="text-3xl font-bold tracking-tight text-[#EDF2F7] sm:text-4xl">
               {project.title}
             </h1>
 
-            <p className="max-w-3xl text-base leading-relaxed text-[#94A3B8]">
+            <p className="max-w-3xl text-base leading-relaxed text-[#8C99A8]">
               {project.shortDescription}
             </p>
 
             {project.architectureNote && (
-              <div className="rounded-xl border border-slate-800 bg-[#090D16] px-4 py-3">
-                <span className="block font-mono text-xs uppercase tracking-wider text-[#94A3B8]">
+              <div className="rounded-xl border border-white/10 bg-[#0A0D12] px-4 py-3">
+                <span className="block font-mono text-xs uppercase tracking-wider text-[#8C99A8]">
                   Main Workflow Architecture
                 </span>
-                <p className="mt-1 font-mono text-sm text-[#C4B5FD]">
+                <p className="mt-1 font-mono text-sm text-[#99F6E4]">
                   {project.architectureNote}
                 </p>
               </div>
@@ -99,13 +99,13 @@ export default async function ProjectDetailPage({
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
             {/* Implemented Highlights */}
             <section className="space-y-4 lg:col-span-2">
-              <h2 className="text-lg font-semibold text-[#F8FAFC]">
+              <h2 className="text-lg font-semibold text-[#EDF2F7]">
                 Key Implemented Features
               </h2>
-              <ul className="space-y-3 text-sm text-[#94A3B8]">
+              <ul className="space-y-3 text-sm text-[#8C99A8]">
                 {project.highlights.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#38BDF8]" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#67E8F9]" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -113,9 +113,9 @@ export default async function ProjectDetailPage({
             </section>
 
             {/* Technology Stack & Repository */}
-            <aside className="space-y-6 rounded-xl border border-slate-800 bg-[#090D16] p-6 h-fit">
+            <aside className="space-y-6 rounded-xl border border-white/10 bg-[#0A0D12] p-6 h-fit">
               <div className="space-y-3">
-                <h2 className="text-sm font-semibold uppercase tracking-wider text-[#F8FAFC]">
+                <h2 className="text-sm font-semibold uppercase tracking-wider text-[#EDF2F7]">
                   Technologies Used
                 </h2>
                 <div className="flex flex-wrap gap-2">
@@ -127,7 +127,7 @@ export default async function ProjectDetailPage({
                 </div>
               </div>
 
-              <div className="space-y-2 border-t border-slate-800 pt-4 text-xs text-[#94A3B8]">
+              <div className="space-y-2 border-t border-white/10 pt-4 text-xs text-[#8C99A8]">
                 <p>Status: Completed</p>
                 <p>Source Code: Available on GitHub</p>
               </div>

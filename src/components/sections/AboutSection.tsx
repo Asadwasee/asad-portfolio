@@ -5,7 +5,7 @@ import { FadeIn } from "@/components/ui/FadeIn";
 
 export function AboutSection() {
   return (
-    <section id="about" className="border-b border-slate-800/70 py-16 sm:py-20">
+    <section id="about" className="border-b border-white/10 py-16 sm:py-20">
       <Container>
         <SectionHeading
           eyebrow="About Me"
@@ -18,32 +18,32 @@ export function AboutSection() {
             {PERSONAL_INFO.aboutSummary.map((paragraph, index) => (
               <p
                 key={index}
-                className="text-sm leading-relaxed text-[#94A3B8] sm:text-base"
+                className="text-sm leading-relaxed text-[#8C99A8] sm:text-base"
               >
                 {paragraph}
               </p>
             ))}
           </div>
 
-          <div className="rounded-2xl border border-slate-800 bg-[#111827] p-6 space-y-4">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#F8FAFC]">
+          <div className="rounded-2xl border border-white/10 bg-[#11161D] p-6 space-y-4">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#EDF2F7]">
               Core Focus Areas
             </h3>
-            <ul className="space-y-3 text-sm text-[#94A3B8]">
-              <li className="border-b border-slate-800/80 pb-2.5">
-                <span className="block font-medium text-[#F8FAFC]">
+            <ul className="space-y-3 text-sm text-[#8C99A8]">
+              <li className="border-b border-white/10 pb-2.5">
+                <span className="block font-medium text-[#EDF2F7]">
                   Full Stack Web Development
                 </span>
                 React.js, Next.js, TypeScript, Node.js, Express, MongoDB
               </li>
-              <li className="border-b border-slate-800/80 pb-2.5">
-                <span className="block font-medium text-[#F8FAFC]">
+              <li className="border-b border-white/10 pb-2.5">
+                <span className="block font-medium text-[#EDF2F7]">
                   Generative &amp; Agentic AI
                 </span>
                 LangGraph, LangChain, RAG, LLM integrations &amp; APIs
               </li>
               <li>
-                <span className="block font-medium text-[#F8FAFC]">
+                <span className="block font-medium text-[#EDF2F7]">
                   Engineering Practices
                 </span>
                 Reusable UI modules, Git/GitHub workflows, REST APIs

@@ -35,7 +35,7 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
         <div className="mb-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-sm text-[#94A3B8] transition-colors hover:text-[#F8FAFC]"
+            className="inline-flex items-center gap-1.5 text-sm text-[#8C99A8] transition-colors hover:text-[#EDF2F7]"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Back to Home</span>
@@ -58,8 +58,8 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
             className={cn(
               "rounded-lg border px-3.5 py-1.5 text-xs font-medium transition-colors",
               activeCategory === "All"
-                ? "border-[#8B5CF6] bg-[#8B5CF6]/15 text-[#F8FAFC]"
-                : "border-slate-800 bg-[#111827] text-[#94A3B8] hover:border-slate-700 hover:text-[#F8FAFC]"
+                ? "border-[#2DD4BF] bg-[#2DD4BF]/15 text-[#EDF2F7]"
+                : "border-white/10 bg-[#11161D] text-[#8C99A8] hover:border-white/20 hover:text-[#EDF2F7]"
             )}
           >
             All ({PROJECTS.length})
@@ -76,8 +76,8 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
                 className={cn(
                   "rounded-lg border px-3.5 py-1.5 text-xs font-medium transition-colors",
                   isSelected
-                    ? "border-[#8B5CF6] bg-[#8B5CF6]/15 text-[#F8FAFC]"
-                    : "border-slate-800 bg-[#111827] text-[#94A3B8] hover:border-slate-700 hover:text-[#F8FAFC]"
+                    ? "border-[#2DD4BF] bg-[#2DD4BF]/15 text-[#EDF2F7]"
+                    : "border-white/10 bg-[#11161D] text-[#8C99A8] hover:border-white/20 hover:text-[#EDF2F7]"
                 )}
               >
                 {cat} ({count})

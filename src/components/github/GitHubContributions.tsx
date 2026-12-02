@@ -4,16 +4,16 @@ import { PERSONAL_INFO } from "@/data/personal";
 
 const LEVEL_COLORS: Record<0 | 1 | 2 | 3 | 4, string> = {
   0: "bg-slate-800/70",
-  1: "bg-[#8B5CF6]/30",
-  2: "bg-[#8B5CF6]/55",
-  3: "bg-[#8B5CF6]/80",
-  4: "bg-[#38BDF8]",
+  1: "bg-[#2DD4BF]/30",
+  2: "bg-[#2DD4BF]/55",
+  3: "bg-[#2DD4BF]/80",
+  4: "bg-[#67E8F9]",
 };
 
 export function GitHubContributionsSkeleton() {
   return (
     <div
-      className="mt-8 rounded-2xl border border-slate-800 bg-[#111827] p-6"
+      className="mt-8 rounded-2xl border border-white/10 bg-[#11161D] p-6"
       aria-busy="true"
       aria-label="Loading GitHub contribution activity"
     >
@@ -31,13 +31,13 @@ export async function GitHubContributions() {
   const data = await getGitHubContributions(username);
 
   return (
-    <div className="mt-8 rounded-2xl border border-slate-800 bg-[#111827] p-6">
+    <div className="mt-8 rounded-2xl border border-white/10 bg-[#11161D] p-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-5">
         <div>
-          <h3 className="text-base font-semibold text-[#F8FAFC]">
+          <h3 className="text-base font-semibold text-[#EDF2F7]">
             GitHub Contribution Activity
           </h3>
-          <p className="text-xs text-[#94A3B8]">
+          <p className="text-xs text-[#8C99A8]">
             {data
               ? `${data.totalLastYear} public contributions in the last year (@${username})`
               : `Public repository activity for @${username}`}
@@ -48,7 +48,7 @@ export async function GitHubContributions() {
           href={PERSONAL_INFO.socials.github.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#38BDF8] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#67E8F9] hover:underline"
         >
           <span>View GitHub Profile</span>
           <ExternalLink className="h-3.5 w-3.5" />
@@ -79,24 +79,24 @@ export async function GitHubContributions() {
             ))}
           </div>
 
-          <div className="mt-3 flex items-center justify-end gap-1.5 text-[11px] text-[#94A3B8]">
+          <div className="mt-3 flex items-center justify-end gap-1.5 text-[11px] text-[#8C99A8]">
             <span>Less</span>
             <span className="h-2.5 w-2.5 rounded-[2px] bg-slate-800/70" />
-            <span className="h-2.5 w-2.5 rounded-[2px] bg-[#8B5CF6]/30" />
-            <span className="h-2.5 w-2.5 rounded-[2px] bg-[#8B5CF6]/55" />
-            <span className="h-2.5 w-2.5 rounded-[2px] bg-[#8B5CF6]/80" />
-            <span className="h-2.5 w-2.5 rounded-[2px] bg-[#38BDF8]" />
+            <span className="h-2.5 w-2.5 rounded-[2px] bg-[#2DD4BF]/30" />
+            <span className="h-2.5 w-2.5 rounded-[2px] bg-[#2DD4BF]/55" />
+            <span className="h-2.5 w-2.5 rounded-[2px] bg-[#2DD4BF]/80" />
+            <span className="h-2.5 w-2.5 rounded-[2px] bg-[#67E8F9]" />
             <span>More</span>
           </div>
         </div>
       ) : (
-        <p className="rounded-xl border border-slate-800 bg-[#090D16] p-4 text-xs text-[#94A3B8]">
+        <p className="rounded-xl border border-white/10 bg-[#0A0D12] p-4 text-xs text-[#8C99A8]">
           Live contribution graph could not be loaded right now. Visit{" "}
           <a
             href={PERSONAL_INFO.socials.github.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#38BDF8] hover:underline"
+            className="text-[#67E8F9] hover:underline"
           >
             github.com/{username}
           </a>{" "}

@@ -6,7 +6,7 @@ import { FadeIn } from "@/components/ui/FadeIn";
 
 export function SkillsSection() {
   return (
-    <section id="skills" className="border-b border-slate-800/70 py-16 sm:py-20">
+    <section id="skills" className="border-b border-white/10 py-16 sm:py-20">
       <Container>
         <SectionHeading
           eyebrow="Technical Skills"
@@ -17,8 +17,8 @@ export function SkillsSection() {
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {SKILL_CATEGORIES.map((category, index) => (
             <FadeIn key={category.title} delay={(index % 3) * 0.08}>
-            <div className="h-full rounded-2xl border border-slate-800 bg-[#111827] p-6 transition-colors hover:border-[#8B5CF6]/40">
-              <h3 className="mb-4 text-base font-semibold text-[#F8FAFC]">
+            <div className="h-full rounded-2xl border border-white/10 bg-[#11161D] p-6 transition-colors hover:border-[#2DD4BF]/40">
+              <h3 className="mb-4 text-base font-semibold text-[#EDF2F7]">
                 {category.title}
               </h3>
 

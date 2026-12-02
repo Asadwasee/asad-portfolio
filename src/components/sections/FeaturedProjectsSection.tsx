@@ -13,7 +13,7 @@ import { FadeIn } from "@/components/ui/FadeIn";
 
 export function FeaturedProjectsSection() {
   return (
-    <section id="projects" className="border-b border-slate-800/70 py-16 sm:py-20">
+    <section id="projects" className="border-b border-white/10 py-16 sm:py-20">
       <Container>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-10">
           <SectionHeading

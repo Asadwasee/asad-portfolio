@@ -6,7 +6,7 @@ import { FadeIn } from "@/components/ui/FadeIn";
 
 export function EducationSection() {
   return (
-    <section id="education" className="border-b border-slate-800/70 py-16 sm:py-20">
+    <section id="education" className="border-b border-white/10 py-16 sm:py-20">
       <Container>
         <SectionHeading
           eyebrow="Education"
@@ -18,13 +18,13 @@ export function EducationSection() {
           {EDUCATION_ITEMS.map((edu) => (
             <div
               key={edu.degree}
-              className="rounded-2xl border border-slate-800 bg-[#111827] p-6 sm:p-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+              className="rounded-2xl border border-white/10 bg-[#11161D] p-6 sm:p-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="space-y-1.5">
-                <h3 className="text-lg font-semibold text-[#F8FAFC]">
+                <h3 className="text-lg font-semibold text-[#EDF2F7]">
                   {edu.degree}
                 </h3>
-                <p className="text-sm text-[#94A3B8]">
+                <p className="text-sm text-[#8C99A8]">
                   {edu.institution} — {edu.location}
                 </p>
               </div>

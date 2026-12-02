@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PERSONAL_INFO } from "@/data/personal";
 import { getSiteUrl } from "@/lib/metadata";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { TechMarquee } from "@/components/sections/TechMarquee";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
 import { FeaturedProjectsSection } from "@/components/sections/FeaturedProjectsSection";
@@ -34,6 +35,7 @@ export default function HomePage() {
         }}
       />
       <HeroSection />
+      <TechMarquee />
       <AboutSection />
       <SkillsSection />
       <FeaturedProjectsSection />

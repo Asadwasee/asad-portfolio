@@ -83,7 +83,7 @@ export function ContactForm() {
       onSubmit={handleSubmit}
       noValidate
       aria-busy={status === "submitting"}
-      className="rounded-2xl border border-slate-800 bg-[#111827] p-6 sm:p-8 space-y-5"
+      className="rounded-2xl border border-white/10 bg-[#11161D] p-6 sm:p-8 space-y-5"
     >
       {/* Hidden Honeypot field for spam bots */}
       <div className="hidden" aria-hidden="true">
@@ -103,7 +103,7 @@ export function ContactForm() {
         <div className="space-y-1.5">
           <label
             htmlFor="name"
-            className="block text-xs font-medium uppercase tracking-wider text-[#94A3B8]"
+            className="block text-xs font-medium uppercase tracking-wider text-[#8C99A8]"
           >
             Name *
           </label>
@@ -117,14 +117,14 @@ export function ContactForm() {
             placeholder="Your full name"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            className="w-full rounded-lg border border-slate-700 bg-[#090D16] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-slate-500 focus:border-[#8B5CF6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]/40"
+            className="w-full rounded-lg border border-white/15 bg-[#0A0D12] px-3.5 py-2.5 text-sm text-[#EDF2F7] placeholder-slate-500 focus:border-[#2DD4BF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF]/40"
           />
         </div>
 
         <div className="space-y-1.5">
           <label
             htmlFor="email"
-            className="block text-xs font-medium uppercase tracking-wider text-[#94A3B8]"
+            className="block text-xs font-medium uppercase tracking-wider text-[#8C99A8]"
           >
             Email *
           </label>
@@ -138,7 +138,7 @@ export function ContactForm() {
             placeholder="you@example.com"
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-            className="w-full rounded-lg border border-slate-700 bg-[#090D16] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-slate-500 focus:border-[#8B5CF6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]/40"
+            className="w-full rounded-lg border border-white/15 bg-[#0A0D12] px-3.5 py-2.5 text-sm text-[#EDF2F7] placeholder-slate-500 focus:border-[#2DD4BF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF]/40"
           />
         </div>
       </div>
@@ -146,7 +146,7 @@ export function ContactForm() {
       <div className="space-y-1.5">
         <label
           htmlFor="subject"
-          className="block text-xs font-medium uppercase tracking-wider text-[#94A3B8]"
+          className="block text-xs font-medium uppercase tracking-wider text-[#8C99A8]"
         >
           Subject *
         </label>
@@ -159,14 +159,14 @@ export function ContactForm() {
           placeholder="Job opportunity, freelance project, or collaboration"
           value={formData.subject}
           onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-          className="w-full rounded-lg border border-slate-700 bg-[#090D16] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-slate-500 focus:border-[#8B5CF6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]/40"
+          className="w-full rounded-lg border border-white/15 bg-[#0A0D12] px-3.5 py-2.5 text-sm text-[#EDF2F7] placeholder-slate-500 focus:border-[#2DD4BF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF]/40"
         />
       </div>
 
       <div className="space-y-1.5">
         <label
           htmlFor="message"
-          className="block text-xs font-medium uppercase tracking-wider text-[#94A3B8]"
+          className="block text-xs font-medium uppercase tracking-wider text-[#8C99A8]"
         >
           Message *
         </label>
@@ -179,7 +179,7 @@ export function ContactForm() {
           placeholder="Tell me about your role, project scope, or timeline..."
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-          className="w-full rounded-lg border border-slate-700 bg-[#090D16] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder-slate-500 focus:border-[#8B5CF6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6]/40"
+          className="w-full rounded-lg border border-white/15 bg-[#0A0D12] px-3.5 py-2.5 text-sm text-[#EDF2F7] placeholder-slate-500 focus:border-[#2DD4BF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF]/40"
         />
       </div>
 

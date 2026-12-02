@@ -27,13 +27,13 @@ type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#8B5CF6] text-[#F8FAFC] hover:bg-[#7C3AED] shadow-sm shadow-[#8B5CF6]/20 border border-transparent",
+    "bg-[#2DD4BF] text-[#0A0D12] hover:bg-[#5EEAD4] shadow-sm shadow-[#2DD4BF]/20 border border-transparent",
   secondary:
-    "bg-[#111827] text-[#F8FAFC] border border-slate-700 hover:border-[#38BDF8]/60 hover:text-[#38BDF8]",
+    "bg-[#11161D] text-[#EDF2F7] border border-white/15 hover:border-[#67E8F9]/60 hover:text-[#67E8F9]",
   outline:
-    "bg-transparent text-[#F8FAFC] border border-slate-700 hover:border-[#8B5CF6] hover:bg-[#8B5CF6]/10",
+    "bg-transparent text-[#EDF2F7] border border-white/15 hover:border-[#2DD4BF] hover:bg-[#2DD4BF]/10",
   ghost:
-    "bg-transparent text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-slate-800/60 border border-transparent",
+    "bg-transparent text-[#8C99A8] hover:text-[#EDF2F7] hover:bg-white/5 border border-transparent",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -52,7 +52,7 @@ export function Button(props: ButtonProps) {
   } = props;
 
   const classes = cn(
-    "inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 active:scale-[0.98] motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5CF6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090D16] disabled:pointer-events-none disabled:opacity-50",
+    "inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 active:scale-[0.98] motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0D12] disabled:pointer-events-none disabled:opacity-50",
     variantStyles[variant],
     sizeStyles[size],
     className

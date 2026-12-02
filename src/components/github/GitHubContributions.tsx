@@ -25,9 +25,10 @@ export function GitHubContributionsSkeleton() {
 
 export async function GitHubContributions() {
   const username =
-    process.env.NEXT_PUBLIC_GITHUB_USERNAME ||
-    PERSONAL_INFO.socials.github.handle;
-
+  process.env.NEXT_PUBLIC_GITHUB_USERNAME ||
+  PERSONAL_INFO.socials.github.handle ||
+  "Asadwasee";
+  
   const data = await getGitHubContributions(username);
 
   return (
